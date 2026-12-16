@@ -63,9 +63,8 @@
             <tr><td>caddy</td><td>Caddy, custom build</td><td>Reverse proxy and wildcard TLS. Built with <code>xcaddy</code> because the prebuilt image drops privileges and can't bind 443.</td></tr>
             <tr><td>immich</td><td>Immich, Postgres, Redis, ML</td><td>Photo library, replacing a cloud subscription. Phone backs up over the HTTPS name.</td></tr>
             <tr><td>files</td><td>FileBrowser Quantum</td><td>File manager with indexed search, and the drop-off point for files going to and from the AI agents.</td></tr>
-            <tr><td>freellmapi</td><td>FreeLLMAPI</td><td>Free‑tier LLM router/gateway with context handoff.</td></tr>
             <tr><td>llamaswap</td><td>llama-swap + llama.cpp</td><td>Local LLMs on the GTX 1050: an always-loaded all-rounder plus fast and deep models swapped in on demand.</td></tr>
-            <tr><td>web-orch</td><td>web-orch (Rust)</td><td>My LLM orchestrator: routes between local models and free cloud tiers with failover, and shows agents live on a graph.</td></tr>
+            <tr><td>omniroute</td><td>OmniRoute</td><td>LLM routing to local models through llama-swap; API + dashboard behind Caddy at omniroute.</td></tr>
             <tr><td>homarr</td><td>Homarr</td><td>The dashboard above, with live service health.</td></tr>
             <tr><td>dockge</td><td>Dockge</td><td>Compose stack management from a browser.</td></tr>
             <tr><td>glances</td><td>Glances</td><td>Host metrics.</td></tr>
@@ -89,8 +88,8 @@
           <figcaption>Files (FileBrowser Quantum): indexed search across three sources. Inbox and Outbox are how files get to and from the AI agents.</figcaption>
         </figure>
         <figure class="span2">
-          <div class="figure-frame"><img src="assets/img/homelab-weborch.jpg" width="1400" height="900" alt="web-orch live graph: the Web hub linked to Local, OpenCode Zen and FreeLLMAPI tiers and their models"></div>
-          <figcaption>web-orch, my Rust LLM orchestrator: a live graph of every tier and model it can route to. Nodes can be dragged around like an Obsidian graph.</figcaption>
+          <div class="figure-frame"><img src="assets/img/homelab-omniroute.jpg" width="1440" height="1400" alt="OmniRoute dashboard showing local model routing through llama-swap and live service health"></div>
+          <figcaption>OmniRoute dashboard: LLM routing to local models through llama-swap, API + dashboard behind Caddy at omniroute.</figcaption>
         </figure>
         <figure class="span2">
           <div class="figure-frame"><img src="assets/img/homelab-immich.jpg" width="1600" height="790" alt="A photo of a bowl of ramen open in the Immich photo viewer"></div>
