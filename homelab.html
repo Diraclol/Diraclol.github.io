@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Homelab — Daniel Nguyen</title>
-  <meta name="description" content="Case study: eleven containers on a repurposed laptop behind HTTPS with nothing exposed to the internet.">
+  <meta name="description" content="Case study: 20 containers on a repurposed laptop behind HTTPS with nothing exposed to the internet.">
+  <link rel="canonical" href="https://junguyen.me/homelab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://junguyen.me/homelab.html">
+  <meta property="og:title" content="Homelab — Daniel Nguyen">
+  <meta property="og:description" content="Case study: 20 containers on a repurposed laptop behind HTTPS with nothing exposed to the internet.">
+  <meta property="og:image" content="https://junguyen.me/assets/img/homelab-dashboard.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,8 +38,8 @@
         <div class="when">July 2026 – present</div>
         <div>
           <h1>Homelab</h1>
-          <p class="lede">Eleven containers on a repurposed gaming laptop, run the way I'd want production run: immutable OS, everything behind HTTPS, nothing exposed to the internet, and every problem written down.</p>
-          <p class="facts">Bazzite (immutable Fedora), Docker Compose, Caddy, Tailscale, systemd. <a href="https://github.com/Diraclol/homelab">Compose files, architecture notes and the incident log</a> on GitHub.</p>
+          <p class="lede">Twenty containers in 14 Compose stacks on a repurposed gaming laptop, run the way I'd want production run: immutable OS, everything behind HTTPS, nothing exposed to the internet, and every problem written down.</p>
+          <p class="facts">Bazzite (immutable Fedora), Docker Compose, Caddy, Tailscale, systemd. <a href="https://github.com/Diraclol/Homelab">Compose files, architecture notes and the incident log</a> on GitHub.</p>
         </div>
       </header>
 
@@ -61,23 +67,28 @@
           </thead>
           <tbody>
             <tr><td>caddy</td><td>Caddy, custom build</td><td>Reverse proxy and wildcard TLS. Built with <code>xcaddy</code> because the prebuilt image drops privileges and can't bind 443.</td></tr>
-            <tr><td>immich</td><td>Immich, Postgres, Redis, ML</td><td>Photo library, replacing a cloud subscription. Phone backs up over the HTTPS name.</td></tr>
-            <tr><td>files</td><td>FileBrowser Quantum</td><td>File manager with indexed search, and the drop-off point for files going to and from the AI agents.</td></tr>
-            <tr><td>llamaswap</td><td>llama-swap + llama.cpp</td><td>Local LLMs on the GTX 1050: an always-loaded all-rounder plus fast and deep models swapped in on demand.</td></tr>
-            <tr><td>omniroute</td><td>OmniRoute</td><td>LLM routing to local models through llama-swap; API + dashboard behind Caddy at omniroute.</td></tr>
             <tr><td>homarr</td><td>Homarr</td><td>The dashboard above, with live service health.</td></tr>
+            <tr><td>immich</td><td>Immich, Postgres, Valkey, ML</td><td>Photo library, replacing a cloud subscription. Phone backs up over the HTTPS name.</td></tr>
+            <tr><td>files</td><td>FileBrowser Quantum</td><td>File manager with indexed search, and the drop-off point for files going to and from AI agents.</td></tr>
+            <tr><td>sparky</td><td>Sparky, my own app</td><td>A lifting coach: training log in, progress tracking and plans out.</td></tr>
+            <tr><td>moonlight-web</td><td>Moonlight Web, with Sunshine on the host</td><td>A roommate opens a URL and is driving the living-room TV from a browser. No app, no account.</td></tr>
+            <tr><td>llamaswap</td><td>llama-swap + llama.cpp</td><td>Local LLMs on the GTX 1050: an always-loaded all-rounder plus fast and deep models swapped in on demand.</td></tr>
+            <tr><td>omniroute</td><td>OmniRoute, Redis</td><td>One OpenAI-compatible endpoint in front of the local models and hosted providers.</td></tr>
+            <tr><td>gatus</td><td>Gatus</td><td>Checks routes through Caddy every minute, the way a client would reach them.</td></tr>
+            <tr><td>ntfy</td><td>ntfy</td><td>Collects down, recovered and backup-failure alerts, and shows them on the dashboard.</td></tr>
+            <tr><td>wud</td><td>What's Up Docker</td><td>Lists newer images. It only watches; updates are done by hand, one at a time.</td></tr>
+            <tr><td>socket-proxy</td><td>Two read-only Docker API proxies</td><td>The dashboard and the update checker can read container state without holding the Docker socket.</td></tr>
             <tr><td>dockge</td><td>Dockge</td><td>Compose stack management from a browser.</td></tr>
             <tr><td>glances</td><td>Glances</td><td>Host metrics.</td></tr>
-            <tr><td>moonlight-web</td><td>Moonlight Web, with Sunshine on the host</td><td>A roommate opens a URL and is driving the living-room TV from a browser. No app, no account.</td></tr>
           </tbody>
         </table>
-        <p>The OS is immutable: the base system is a read-only image, and a bad update is one <code>rpm-ostree rollback</code> away. All state lives in Compose volumes on the data drive, which is what makes the recovery runbook short.</p>
+        <p>The OS is immutable: the base system is a read-only image, and a bad update is one <code>rpm-ostree rollback</code> away. All state lives on the data drive, which is what makes the recovery runbook short. Configs and app databases are archived to the other drive every night.</p>
 
         <h2><span>Screens</span><span>What it looks like day to day</span></h2>
-      <div class="screens">
+        <div class="screens">
         <figure class="span2">
           <div class="figure-frame"><img src="assets/img/homelab-glances.jpg" width="1600" height="356" alt="Glances terminal view during a stream: CPU 24%, two GPUs, eleven containers with moonlight-web at 152% CPU and the rest near zero"></div>
-          <figcaption>Glances during a live stream: <code>moonlight-web</code> at 150% CPU encoding the desktop, the other containers idling. Two GPUs listed; the NVIDIA card is reserved for inference.</figcaption>
+          <figcaption>Glances during a live stream: <code>moonlight-web</code> at 150% CPU encoding the desktop, the other containers idling. Taken when there were eleven. Two GPUs listed; the NVIDIA card is reserved for inference.</figcaption>
         </figure>
         <figure>
           <div class="figure-frame"><img src="assets/img/homelab-moonlight.jpg" width="1600" height="787" alt="A desktop streamed to a browser through Moonlight Web, with the on-screen controls overlay open"></div>
@@ -85,7 +96,7 @@
         </figure>
         <figure>
           <div class="figure-frame"><img src="assets/img/homelab-files.jpg" width="1600" height="900" alt="FileBrowser Quantum showing the Drive source with Inbox and Outbox folders and disk usage for Drive, Home and Storage"></div>
-          <figcaption>Files (FileBrowser Quantum): indexed search across three sources. Inbox and Outbox are how files get to and from the AI agents.</figcaption>
+          <figcaption>Files (FileBrowser Quantum): indexed search across three sources. Inbox and Outbox are how files get to and from AI agents.</figcaption>
         </figure>
         <figure class="span2">
           <div class="figure-frame"><img src="assets/img/homelab-omniroute.jpg" width="1920" height="947" alt="OmniRoute home dashboard: CPU and memory bars, a provider topology graph with Groq, OpenRouter, Gemini, NVIDIA NIM, Cloudflare and others around OmniRoute, and a recent-requests table of nemotron calls with 100% cache hits"></div>
@@ -97,12 +108,12 @@
         </figure>
       </div>
 
-      <h2><span>Next</span><span>What's queued</span></h2>
-        <p><strong>Kubernetes.</strong> After the term ends, one Compose stack moves to k3s. The rest stay on Compose. Success or failure, it gets an incident-log entry.</p>
+        <h2><span>Next</span><span>What's queued</span></h2>
+        <p><strong>Kubernetes.</strong> One Compose stack moves to k3s. The rest stay on Compose. Success or failure, it gets an incident-log entry.</p>
         <p><strong>eero.</strong> A Homarr widget pulling client and WAN status from the eero API, so the dashboard shows the network and not only the containers.</p>
         <p><strong>MCP server.</strong> A read-only server exposing container health, host metrics, the incident log, Immich counts, and Sunshine session state as tools for Claude Desktop over Tailscale. Five or six tools, deliberately: an earlier server with 41 tools cost 29% of the context window before a single message. One write tool, restarting a named container, with confirmation, and only after a month read-only.</p>
 
-      <h2><span>Incidents</span><span>Two from the log</span></h2>
+        <h2><span>Incidents</span><span>Two from the log</span></h2>
         <p>The full log is in the repo. These two are the ones I'd tell in an interview.</p>
 
         <h3>The streaming host that exited cleanly and never came back</h3>
@@ -135,13 +146,12 @@
 
         <h2><span>Not built</span><span>What I deliberately didn't build</span></h2>
         <ul>
-          <li><strong>An AI agent on the host.</strong> I built one, measured it for a day, and removed it. It needed constant hand-holding and once reported success on work it never did. A scheduled report doesn't need a model. <a href="notes.html#measure">Written up in Notes.</a></li>
+          <li><strong>An always-on AI agent.</strong> I built one, measured it for a day, and removed it. It needed constant hand-holding and once reported success on work it never did. A scheduled report doesn't need a model. Coding agents do work on the host now, on tasks I hand them. <a href="notes.html#measure">Written up in Notes.</a></li>
           <li><strong>Public exposure.</strong> Anything that ever needs to be shared with someone off the network goes through a tunnel with its own authentication design first. The guest streaming setup is not allowed through as-is.</li>
           <li><strong>VLANs.</strong> The router isn't mine. A firewall port inventory is the interim control; segmentation waits for hardware I control.</li>
         </ul>
 
       </div>
-  
     </main>
   </div>
   <aside class="side right">

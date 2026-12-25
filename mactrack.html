@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MacTrack — Daniel Nguyen</title>
   <meta name="description" content="Case study: MacTrack, an offline-first Android calorie and macro tracker in Kotlin and Jetpack Compose.">
+  <link rel="canonical" href="https://junguyen.me/mactrack.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://junguyen.me/mactrack.html">
+  <meta property="og:title" content="MacTrack — Daniel Nguyen">
+  <meta property="og:description" content="Case study: MacTrack, an offline-first Android calorie and macro tracker in Kotlin and Jetpack Compose.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,11 +34,11 @@
   <div class="card-col">
     <main class="card">
       <header class="article-header">
-        <div class="when">June – September 2026</div>
+        <div class="when">June 2026 – present</div>
         <div>
           <h1>MacTrack</h1>
           <p class="lede">An offline-first Android calorie and macro tracker. It works with no network, ships Canadian nutrient data inside the app, and carried my own food log through eight database migrations without losing a row.</p>
-          <p class="facts">Kotlin, Jetpack Compose, Room/SQLite, CameraX, ML Kit. Solo project, about 95 source files, tested on a Pixel 8a. <a href="https://github.com/Diraclol/MacTrack">Source</a> and <a href="https://github.com/Diraclol/MacTrack/tree/main/docs">engineering docs</a> on GitHub.</p>
+          <p class="facts">Kotlin, Jetpack Compose, Room/SQLite, CameraX, ML Kit. Solo project, about 140 source files, tested on a Pixel 8a. <a href="https://github.com/Diraclol/MacTrack/releases/latest">Signed APK</a> (Android 8.0 or newer), <a href="https://github.com/Diraclol/MacTrack">source</a> and <a href="https://github.com/Diraclol/MacTrack/tree/main/docs">engineering docs</a> on GitHub.</p>
         </div>
       </header>
 
@@ -50,7 +55,7 @@
           <li>Three-source food search: the bundled Canadian Nutrient File, the user's own foods, recipes and meals, and Open Food Facts for branded products by name or barcode, with an offline fallback.</li>
           <li>On-device barcode scanning with CameraX and a bundled ML Kit model. No API key, no network, and a stabilisation step that requires the same code across several frames before accepting it.</li>
           <li>Trends, weight tracking, a logging calendar with streaks, JSON backup and restore, light and dark themes.</li>
-          <li>An opt-in AI assistant that estimates macros from text or a photo and stages the result for review before anything is logged. Bring your own key; it's encrypted with a hardware-backed Android Keystore key and never leaves the device except to the model endpoint.</li>
+          <li>An opt-in AI assistant that estimates macros from text or a photo, or turns an ingredient list into a recipe, and stages the result for review before anything is saved. Bring your own key; it's encrypted with a hardware-backed Android Keystore key and never leaves the device except to the model endpoint.</li>
         </ul>
 
         <figure class="full">
@@ -85,10 +90,9 @@
         <p><strong>Secrets on a device you don't control.</strong> The AI feature needs an API key, and an APK is trivially decompiled. The key is the user's own, encrypted with an AES-GCM key that lives in the Android Keystore, so only ciphertext ever touches disk. No key is embedded, committed, or logged. The <a href="https://github.com/Diraclol/MacTrack/blob/main/docs/SECURITY.md">threat model</a> for this and for the planned accounts feature is written up in the repo.</p>
 
         <h2><span>Next</span><span>What comes next</span></h2>
-        <p>Public release first. Accounts, cloud backup and a shared food database come after, on Supabase, chosen after <a href="https://github.com/Diraclol/MacTrack/blob/main/docs/BACKEND_RESEARCH.md">comparing it against Neon and Convex</a>: it supplies server-side role enforcement through Postgres row-level security, which the security model requires, with very little backend to write. The domain and data layers are kept free of Android imports so an iOS build via Compose Multiplatform stays a restructure rather than a rewrite.</p>
+        <p>The app is public: signed APKs are on the <a href="https://github.com/Diraclol/MacTrack/releases">releases page</a>, and every merge to <code>main</code> now publishes one. Accounts, cloud backup and a shared food database come next, on Supabase, chosen after <a href="https://github.com/Diraclol/MacTrack/blob/main/docs/BACKEND_RESEARCH.md">comparing it against Neon and Convex</a>: it supplies server-side role enforcement through Postgres row-level security, which the security model requires, with very little backend to write. The domain and data layers are kept free of Android imports so an iOS build via Compose Multiplatform stays a restructure rather than a rewrite.</p>
 
       </div>
-  
     </main>
   </div>
   <aside class="side right">
