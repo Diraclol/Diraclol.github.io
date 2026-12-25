@@ -32,6 +32,12 @@ python3 -m http.server
 then open `http://localhost:8000`. Root-relative links assume a domain root, so opening the files
 directly over `file://` breaks a couple of them.
 
+## Keeping it accurate
+
+The homelab numbers come from [STATE.md](https://github.com/Diraclol/Homelab/blob/main/docs/STATE.md). When a stack is
+added or removed, update the lede and the table in `homelab.html` and the project caption in `index.html`. The resume and CV
+PDFs state a container count too.
+
 ## Related
 
 - [MacTrack](https://github.com/Diraclol/MacTrack)
